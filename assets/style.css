@@ -36,9 +36,9 @@ main{display:grid;gap:24px;padding-top:28px;padding-bottom:40px}
 .cal-nav{display:flex;align-items:center;gap:10px}
 .cal-nav button{background:var(--black);color:var(--yellow);border:0;width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer}
 .cal-nav button:focus-visible,.chip:focus-visible,.day:focus-visible{outline:3px solid var(--black);outline-offset:2px}
-.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dow{text-align:center;font-weight:700;font-size:.85rem;color:var(--gray);padding-bottom:4px}
-.day{min-height:78px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--white);text-align:start;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
+.day{min-width:0;min-height:78px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--white);text-align:start;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
 .day.empty{border:0;background:transparent;cursor:default}
 .day .num{font-weight:700;font-size:.9rem}
 .day .ev{font-size:.72rem;background:var(--black);color:var(--yellow);border-radius:6px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
