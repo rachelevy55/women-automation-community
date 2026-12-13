@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>נשים, אוטומציה וחדשנות | עמוד הקהילה</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="road-stripe" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="56" height="56"><rect width="48" height="48" rx="10" fill="#FFD400"/><path d="M14 34 L24 12 L34 34 M18 26 H30" stroke="#111" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>נשים, אוטומציה וחדשנות</h1>
+        <p class="tagline">קהילה שלומדת, בונה ומשתפת. מפגש אחד בכל פעם.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- טיזר יומי + ספירה לאחור -->
+    <section class="teaser" aria-labelledby="teaser-title">
+      <div class="teaser-text">
+        <span class="badge">הטיזר של היום</span>
+        <h2 id="teaser-title">המפגש הבא שלנו</h2>
+        <p id="next-title" class="next-title"></p>
+        <p id="daily-tip" class="tip"></p>
+      </div>
+      <div class="countdown" role="timer" aria-live="off">
+        <div><span id="cd-days">0</span><small>ימים</small></div>
+        <div><span id="cd-hours">00</span><small>שעות</small></div>
+        <div><span id="cd-mins">00</span><small>דקות</small></div>
+        <div><span id="cd-secs">00</span><small>שניות</small></div>
+      </div>
+    </section>
+
+    <!-- לוח אירועים -->
+    <section class="card" aria-labelledby="cal-title">
+      <div class="section-head">
+        <h2 id="cal-title">לוח אירועים</h2>
+        <div class="cal-nav">
+          <button id="prev-month" aria-label="החודש הקודם">&#8250;</button>
+          <strong id="month-label"></strong>
+          <button id="next-month" aria-label="החודש הבא">&#8249;</button>
+        </div>
+      </div>
+      <div class="calendar" id="calendar" role="grid"></div>
+      <div class="day-events" id="day-events" aria-live="polite"></div>
+    </section>
+
+    <!-- ספריית חברות -->
+    <section class="card" aria-labelledby="dir-title">
+      <div class="section-head">
+        <h2 id="dir-title">ספריית החברות</h2>
+        <span id="member-count" class="muted"></span>
+      </div>
+      <div class="filters">
+        <input id="search" type="search" placeholder="חיפוש לפי שם, עיר או מיומנות…" aria-label="חיפוש חברות">
+        <div id="field-chips" class="chips" role="group" aria-label="סינון לפי תחום"></div>
+      </div>
+      <div id="members" class="members"></div>
+      <p id="no-results" class="muted" hidden>לא נמצאו חברות שמתאימות לחיפוש.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="road-stripe" aria-hidden="true"></div>
+    <p class="wrap">כל הנתונים בעמוד הם לדוגמה בלבד.</p>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

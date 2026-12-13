@@ -1,0 +1,78 @@
+:root{
+  --black:#111111; --ink:#1c1c1c; --yellow:#FFD400; --yellow-soft:#FFF4B3;
+  --white:#ffffff; --gray:#6b6b6b; --line:#e6e6e6; --radius:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Assistant","Rubik","Segoe UI",Arial,sans-serif;background:#f7f7f5;color:var(--ink);line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+h1,h2,h3{margin:0}
+.muted{color:var(--gray)}
+
+/* פס כביש */
+.road-stripe{height:10px;background:repeating-linear-gradient(90deg,var(--yellow) 0 40px,var(--black) 40px 70px)}
+
+.hero{background:var(--black);color:var(--white)}
+.hero-inner{display:flex;gap:18px;align-items:center;padding:34px 20px}
+.hero h1{font-size:clamp(1.7rem,4vw,2.6rem);color:var(--yellow)}
+.tagline{margin:.3rem 0 0;opacity:.85}
+
+main{display:grid;gap:24px;padding-top:28px;padding-bottom:40px}
+.card{background:var(--white);border-radius:var(--radius);padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.section-head h2{font-size:1.4rem;border-inline-start:6px solid var(--yellow);padding-inline-start:10px}
+
+/* טיזר */
+.teaser{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;background:var(--yellow);color:var(--black);border-radius:var(--radius);padding:26px}
+.badge{display:inline-block;background:var(--black);color:var(--yellow);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:99px}
+.teaser h2{font-size:1.2rem;margin-top:10px}
+.next-title{font-size:1.5rem;font-weight:800;margin:.3rem 0}
+.tip{margin:.4rem 0 0;font-size:.95rem}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.countdown div{background:var(--black);color:var(--yellow);border-radius:10px;text-align:center;padding:12px 4px}
+.countdown span{display:block;font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums}
+.countdown small{color:var(--white);opacity:.85}
+
+/* לוח */
+.cal-nav{display:flex;align-items:center;gap:10px}
+.cal-nav button{background:var(--black);color:var(--yellow);border:0;width:34px;height:34px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.cal-nav button:focus-visible,.chip:focus-visible,.day:focus-visible{outline:3px solid var(--black);outline-offset:2px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow{text-align:center;font-weight:700;font-size:.85rem;color:var(--gray);padding-bottom:4px}
+.day{min-height:78px;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--white);text-align:start;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
+.day.empty{border:0;background:transparent;cursor:default}
+.day .num{font-weight:700;font-size:.9rem}
+.day .ev{font-size:.72rem;background:var(--black);color:var(--yellow);border-radius:6px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day.today{border:2px solid var(--black);background:var(--yellow-soft)}
+.day.today .num::after{content:" · היום";font-weight:400;font-size:.75rem}
+.day.selected{box-shadow:0 0 0 3px var(--yellow)}
+.day-events{margin-top:16px;display:grid;gap:10px}
+.event{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:12px}
+.event .time{background:var(--yellow);font-weight:800;border-radius:8px;padding:6px 10px;white-space:nowrap}
+.event h3{font-size:1rem}
+.event p{margin:.2rem 0 0;color:var(--gray);font-size:.9rem}
+
+/* ספרייה */
+.filters{display:grid;gap:12px;margin-bottom:18px}
+#search{width:100%;padding:12px 14px;border:2px solid var(--black);border-radius:10px;font:inherit}
+#search:focus{outline:none;box-shadow:0 0 0 3px var(--yellow)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--black);background:var(--white);border-radius:99px;padding:5px 14px;cursor:pointer;font:inherit;font-size:.9rem}
+.chip[aria-pressed="true"]{background:var(--black);color:var(--yellow)}
+.members{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.member{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;border-top:5px solid var(--yellow)}
+.member .icon{width:44px;height:44px;border-radius:10px;background:var(--black);display:grid;place-items:center}
+.member h3{font-size:1.05rem}
+.member .field{font-weight:700;font-size:.85rem}
+.member .city{color:var(--gray);font-size:.85rem}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{background:#f1f1f1;border-radius:6px;padding:1px 8px;font-size:.78rem}
+
+.footer{background:var(--black);color:var(--white);font-size:.85rem}
+.footer p{padding:14px 20px;margin:0 auto}
+
+@media (max-width:720px){
+  .teaser{grid-template-columns:1fr}
+  .day{min-height:52px;padding:4px}
+  .day .ev{font-size:0;height:8px;padding:0;border-radius:4px}
+  .day.today .num::after{content:""}
+}
